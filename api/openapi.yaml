@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: CoMPAS Auth Gateway API
+  title: OIDC Auth Gateway API
   version: 1.0.0
   description: |
-    Authentication gateway for CoMPAS. The gateway performs the OpenID Connect
+    Authentication gateway for OIDC-protected applications. The gateway performs the OpenID Connect
     authorization-code flow, keeps the provider tokens in a server-side
     session, forwards authenticated requests to upstream services, and exposes
     the authenticated session through `/auth/userinfo`.

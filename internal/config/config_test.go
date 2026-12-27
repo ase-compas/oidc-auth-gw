@@ -291,7 +291,7 @@ server:
   host: "0.0.0.0"
 
 oidc:
-  provider_url: "http://localhost:8081/auth/realms/compas"
+  provider_url: "http://localhost:8081/auth/realms/example"
   client_id: "test-client"
   client_secret: "test-secret-for-default-config-testing"
   redirect_url: "http://localhost:8080/oidc/callback"

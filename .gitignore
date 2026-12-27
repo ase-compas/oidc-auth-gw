@@ -18,7 +18,7 @@
 go.work
 
 # Binary name
-compas-auth-proxy
+oidc-auth-gw
 
 # Environment files
 .env

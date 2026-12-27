@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Docker Image 'compas-auth-gw'
+    name: Build Docker Image 'oidc-auth-gw'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -47,4 +47,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/ase-compas/compas/compas-auth-gw:${{ env.IMAGE_VERSION }}
+          tags: ghcr.io/ase-compas/oidc-auth-gw:${{ env.IMAGE_VERSION }}

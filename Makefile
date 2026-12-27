@@ -11,7 +11,7 @@ GOFMT=gofmt
 GOVET=$(GOCMD) vet
 
 # Binary name
-BINARY_NAME=compas-auth-proxy
+BINARY_NAME=oidc-auth-gw
 BINARY_PATH=./cmd
 
 # Build the application
@@ -64,7 +64,7 @@ deps:
 
 # Build Docker image
 docker-build:
-	docker build -t compas-auth-proxy:latest .
+	docker build -t oidc-auth-gw:latest .
 
 # Run with Docker Compose
 docker-run:
@@ -94,7 +94,7 @@ check: fmt vet lint test security
 # Generate self-signed certificates for development
 generate-certs:
 	openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes \
-		-subj "/C=DE/ST=BW/L=Stuttgart/O=TransnetBW/OU=CoMPAS/CN=localhost"
+		-subj "/C=DE/ST=BW/L=Stuttgart/O=TransnetBW/OU=OIDC/CN=localhost"
 
 # Help
 help:

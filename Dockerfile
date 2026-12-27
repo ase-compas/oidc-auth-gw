@@ -17,7 +17,7 @@ RUN go mod download
 COPY . .
 
 # Build the application
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o compas-auth-proxy ./cmd
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o oidc-auth-gw ./cmd
 
 # Final stage
 FROM alpine:latest
@@ -28,7 +28,7 @@ RUN apk --no-cache add ca-certificates tzdata
 WORKDIR /app
 
 # Copy the binary from builder stage
-COPY --from=builder /app/compas-auth-proxy .
+COPY --from=builder /app/oidc-auth-gw .
 
 # Create non-root user
 RUN addgroup -S -g 10001 app && \
@@ -44,4 +44,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
 
 # Run the application
-CMD ["./compas-auth-proxy"]
+CMD ["./oidc-auth-gw"]

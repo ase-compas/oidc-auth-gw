@@ -16,8 +16,8 @@ tls:
 
 # OpenID Connect configuration
 oidc:
-  provider_url: "http://localhost:8081/auth/realms/compas"
-  client_id: "compas-auth-proxy"
+  provider_url: "http://localhost:8081/auth/realms/example"
+  client_id: "oidc-auth-gw"
   client_secret: "your-client-secret-here"
   redirect_url: "http://localhost:8080/oidc/callback"
   scopes: "openid,profile,email"

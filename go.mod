@@ -1,4 +1,4 @@
-module github.com/ase-compas/compas-auth-proxy
+module github.com/ase-compas/oidc-auth-gw
 
 go 1.20
 

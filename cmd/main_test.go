@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ase-compas/compas-auth-proxy/internal/middleware"
+	"github.com/ase-compas/oidc-auth-gw/internal/middleware"
 )
 
 func TestUserInfoHandlerAlwaysReturnsRolesArray(t *testing.T) {

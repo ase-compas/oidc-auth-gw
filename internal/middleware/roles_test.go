@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/ase-compas/compas-auth-proxy/internal/config"
+	"github.com/ase-compas/oidc-auth-gw/internal/config"
 )
 
 func TestRolesFromAccessToken(t *testing.T) {
@@ -26,7 +26,7 @@ func TestRolesFromAccessToken(t *testing.T) {
 			name: "Keycloak realm and configured client roles",
 			claims: map[string]any{
 				"realm_access": map[string]any{
-					"roles": []any{"offline_access", "compas-user"},
+					"roles": []any{"offline_access", "example-user"},
 				},
 				"resource_access": map[string]any{
 					"fleet-api": map[string]any{
@@ -38,13 +38,13 @@ func TestRolesFromAccessToken(t *testing.T) {
 				},
 			},
 			keycloakClientID: "fleet-api",
-			want:             []string{"offline_access", "compas-user", "fleet-mgmt:reader"},
+			want:             []string{"offline_access", "example-user", "fleet-mgmt:reader"},
 		},
 		{
 			name: "Keycloak client roles require a configured client ID",
 			claims: map[string]any{
 				"realm_access": map[string]any{
-					"roles": []any{"compas-user"},
+					"roles": []any{"example-user"},
 				},
 				"resource_access": map[string]any{
 					"fleet-api": map[string]any{
@@ -52,7 +52,7 @@ func TestRolesFromAccessToken(t *testing.T) {
 					},
 				},
 			},
-			want: []string{"compas-user"},
+			want: []string{"example-user"},
 		},
 		{
 			name: "duplicate roles are removed in provider order",

@@ -1,6 +1,6 @@
-# CoMPAS Auth Proxy
+# OIDC Auth Gateway
 
-Ein moderner Authentication Proxy für das CoMPAS (Common Platform for Substation Automation) System, entwickelt in Go mit OpenID Connect (OIDC) Support.
+Ein moderner Authentication Proxy für OIDC-geschützte Anwendungen, entwickelt in Go mit OpenID Connect (OIDC) Support.
 
 ## Features
 
@@ -40,7 +40,7 @@ Ein moderner Authentication Proxy für das CoMPAS (Common Platform for Substatio
 1. **Repository klonen:**
    ```bash
    git clone <repository-url>
-   cd compas-auth-proxy
+   cd oidc-auth-gw
    ```
 
 2. **Dependencies installieren:**
@@ -95,8 +95,8 @@ server:
 
 # OpenID Connect
 oidc:
-  provider_url: "http://localhost:8081/auth/realms/compas"
-  client_id: "compas-auth-proxy"
+  provider_url: "http://localhost:8081/auth/realms/example"
+  client_id: "oidc-auth-gw"
   client_secret: "ihr-client-secret"
   redirect_url: "http://localhost:8080/oidc/callback"
   scopes: "openid,profile,email"
@@ -192,12 +192,12 @@ Sensible Werte können über Umgebungsvariablen überschrieben werden:
 export CONFIG_FILE=config.yaml
 export OIDC_CLIENT_SECRET=produktions-secret
 export SESSION_SECRET=produktions-session-key
-./compas-auth-proxy
+./oidc-auth-gw
 
 # Option 2: Mit Standard config.yaml
 export OIDC_CLIENT_SECRET=produktions-secret
 export SESSION_SECRET=produktions-session-key
-./compas-auth-proxy
+./oidc-auth-gw
 ### Multi-Upstream Routing
 
 Das Multi-Upstream-System ermöglicht es, verschiedene URL-Pfade zu unterschiedlichen Backend-Services zu routen:
@@ -284,31 +284,27 @@ Das Projekt verwendet GitHub Actions für automatisierte Builds und Docker Image
 #### Images abrufen:
 
 ```bash
-# Von GitHub Container Registry (automatisch bei jedem Build)
-docker pull ghcr.io/ase-compas/compas-auth-gw:latest
-docker pull ghcr.io/ase-compas/compas-auth-gw:v1.0.0
-
-# Von Docker Hub (nur bei Releases)
-docker pull <username>/compas-auth-gw:latest
+# Von GitHub Container Registry
+docker pull ghcr.io/ase-compas/oidc-auth-gw:1.1.0
 ```
 
 ### Produktions-Deployment
 
 1. **Image erstellen:**
    ```bash
-   docker build -t compas-auth-proxy:latest .
+   docker build -t oidc-auth-gw:latest .
    ```
 
 2. **Container starten:**
    ```bash
    docker run -d \
-     --name compas-auth-proxy \
+     --name oidc-auth-gw \
      -p 8080:8080 \
      -v $(pwd)/config.yaml:/app/config.yaml:ro \
      -e CONFIG_FILE=/app/config.yaml \
      -e OIDC_CLIENT_SECRET=your-client-secret \
      -e SESSION_SECRET=your-session-secret \
-     compas-auth-proxy:latest
+     oidc-auth-gw:latest
    ```
 
 ### Kubernetes Deployment
@@ -403,4 +399,4 @@ Bei Fragen oder Problemen öffnen Sie bitte ein Issue im Repository.
 
 ---
 
-**CoMPAS Auth Proxy** - Sichere Authentifizierung für das CoMPAS Ökosystem
+**OIDC Auth Gateway** - Sichere Authentifizierung für OIDC-geschützte Anwendungen

@@ -13,8 +13,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/ase-compas/compas-auth-proxy/internal/config"
-	"github.com/ase-compas/compas-auth-proxy/internal/middleware"
+	"github.com/ase-compas/oidc-auth-gw/internal/config"
+	"github.com/ase-compas/oidc-auth-gw/internal/middleware"
 )
 
 func main() {
@@ -83,7 +83,7 @@ func main() {
 
 	// Start server
 	go func() {
-		log.Printf("Starting CoMPAS Auth Proxy on %s:%s", cfg.Host, cfg.Port)
+		log.Printf("Starting OIDC Auth Gateway on %s:%s", cfg.Host, cfg.Port)
 		log.Printf("OIDC Provider: %s", cfg.OIDCProviderURL)
 		log.Printf("Configured %d upstream routes", len(cfg.UpstreamRoutes))
 		for _, route := range cfg.UpstreamRoutes {

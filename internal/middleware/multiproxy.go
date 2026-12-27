@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/ase-compas/compas-auth-proxy/internal/config"
+	"github.com/ase-compas/oidc-auth-gw/internal/config"
 	"github.com/koding/websocketproxy"
 )
 

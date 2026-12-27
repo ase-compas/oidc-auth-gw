@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ase-compas/compas-auth-proxy/internal/config"
+	"github.com/ase-compas/oidc-auth-gw/internal/config"
 )
 
 // OIDCMiddleware handles OpenID Connect authentication
